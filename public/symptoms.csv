@@ -1,0 +1,50 @@
+disease,symptom_1,symptom_2,symptom_3,symptom_4,symptom_5,symptom_6,symptom_7,symptom_8,symptom_9,symptom_10,severity,category
+Common Cold,Runny Nose,Sneezing,Sore Throat,Cough,Fatigue,Mild Headache,Congestion,Watery Eyes,Low Fever,Body Aches,mild,Respiratory
+Influenza (Flu),High Fever,Body Aches,Fatigue,Cough,Sore Throat,Headache,Chills,Sweating,Muscle Pain,Weakness,moderate,Respiratory
+COVID-19,Fever,Dry Cough,Fatigue,Loss of Taste,Loss of Smell,Difficulty Breathing,Shortness of Breath,Chest Pain,Headache,Body Aches,moderate,Respiratory
+Seasonal Allergies,Sneezing,Runny Nose,Itchy Eyes,Watery Eyes,Nasal Congestion,Cough,Fatigue,Postnasal Drip,Itchy Throat,Headache,mild,Respiratory
+Asthma,Difficulty Breathing,Chest Tightness,Wheezing,Shortness of Breath,Cough,Rapid Breathing,Fatigue,Anxiety,Chest Pain,Trouble Sleeping,moderate,Respiratory
+Bronchitis,Persistent Cough,Mucus Production,Chest Discomfort,Fatigue,Shortness of Breath,Wheezing,Mild Fever,Sore Throat,Chills,Body Aches,moderate,Respiratory
+Pneumonia,High Fever,Cough with Phlegm,Chest Pain,Difficulty Breathing,Rapid Breathing,Chills,Sweating,Fatigue,Nausea,Confusion,severe,Respiratory
+Sinusitis,Facial Pain,Nasal Congestion,Thick Nasal Discharge,Headache,Fever,Cough,Fatigue,Reduced Smell,Ear Pressure,Tooth Pain,moderate,Respiratory
+Migraine,Severe Headache,Nausea,Sensitivity to Light,Sensitivity to Sound,Visual Disturbances,Vomiting,Dizziness,Fatigue,Neck Stiffness,Irritability,moderate,Neurological
+Tension Headache,Dull Headache,Tight Forehead,Scalp Tenderness,Neck Pain,Shoulder Pain,Fatigue,Difficulty Concentrating,Mild Sensitivity to Light,Muscle Tension,Irritability,mild,Neurological
+Gastroenteritis,Diarrhea,Nausea,Vomiting,Abdominal Cramps,Fever,Dehydration,Loss of Appetite,Fatigue,Muscle Aches,Headache,moderate,Gastrointestinal
+Food Poisoning,Nausea,Vomiting,Diarrhea,Abdominal Pain,Fever,Chills,Weakness,Headache,Muscle Aches,Dehydration,moderate,Gastrointestinal
+IBS,Abdominal Pain,Bloating,Gas,Diarrhea,Constipation,Cramping,Mucus in Stool,Urgency,Fatigue,Nausea,mild,Gastrointestinal
+GERD,Heartburn,Chest Pain,Difficulty Swallowing,Regurgitation,Sour Taste,Chronic Cough,Sore Throat,Hoarseness,Bad Breath,Nausea,mild,Gastrointestinal
+Urinary Tract Infection,Burning Urination,Frequent Urination,Urgency,Cloudy Urine,Strong Odor,Pelvic Pain,Lower Back Pain,Fever,Fatigue,Blood in Urine,moderate,Urinary
+Kidney Stones,Severe Side Pain,Back Pain,Abdominal Pain,Nausea,Vomiting,Blood in Urine,Frequent Urination,Burning Urination,Fever,Chills,severe,Urinary
+Diabetes Type 2,Increased Thirst,Frequent Urination,Unexplained Weight Loss,Fatigue,Blurred Vision,Slow Healing,Frequent Infections,Tingling Hands,Tingling Feet,Hunger,moderate,Metabolic
+Hypertension,Headache,Dizziness,Blurred Vision,Chest Pain,Shortness of Breath,Nosebleeds,Fatigue,Irregular Heartbeat,Pounding Sensation,Anxiety,moderate,Cardiovascular
+Anemia,Fatigue,Weakness,Pale Skin,Shortness of Breath,Dizziness,Cold Hands,Cold Feet,Brittle Nails,Rapid Heartbeat,Chest Pain,mild,Blood Disorder
+Hyperthyroidism,Weight Loss,Rapid Heartbeat,Increased Appetite,Nervousness,Tremors,Sweating,Heat Sensitivity,Frequent Bowel Movements,Fatigue,Irregular Periods,moderate,Endocrine
+Hypothyroidism,Fatigue,Weight Gain,Cold Sensitivity,Constipation,Dry Skin,Hair Loss,Muscle Weakness,Elevated Cholesterol,Puffy Face,Depression,moderate,Endocrine
+Arthritis,Joint Pain,Stiffness,Swelling,Redness,Decreased Range of Motion,Fatigue,Morning Stiffness,Warmth in Joints,Difficulty Walking,Muscle Weakness,moderate,Musculoskeletal
+Osteoporosis,Back Pain,Loss of Height,Stooped Posture,Fractures,Bone Pain,Weakness,Difficulty Standing,Reduced Mobility,Neck Pain,Joint Pain,moderate,Musculoskeletal
+Eczema,Itchy Skin,Dry Skin,Red Patches,Cracked Skin,Swelling,Sensitive Skin,Rough Patches,Discolored Skin,Oozing,Crusting,mild,Dermatological
+Psoriasis,Red Patches,Silvery Scales,Dry Skin,Itching,Burning,Soreness,Thick Nails,Swollen Joints,Stiff Joints,Bleeding,moderate,Dermatological
+Acne,Pimples,Blackheads,Whiteheads,Oily Skin,Redness,Inflammation,Scarring,Cysts,Tenderness,Pustules,mild,Dermatological
+Depression,Persistent Sadness,Loss of Interest,Fatigue,Sleep Changes,Appetite Changes,Difficulty Concentrating,Feelings of Worthlessness,Restlessness,Physical Aches,Suicidal Thoughts,moderate,Mental Health
+Anxiety,Excessive Worry,Restlessness,Fatigue,Difficulty Concentrating,Irritability,Muscle Tension,Sleep Disturbances,Rapid Heartbeat,Sweating,Trembling,moderate,Mental Health
+Insomnia,Difficulty Falling Asleep,Difficulty Staying Asleep,Waking Too Early,Daytime Fatigue,Irritability,Difficulty Concentrating,Mood Changes,Tension Headaches,Anxiety,Impaired Performance,mild,Mental Health
+Sleep Apnea,Loud Snoring,Breathing Pauses,Gasping for Air,Morning Headache,Excessive Daytime Sleepiness,Difficulty Concentrating,Irritability,Night Sweats,Dry Mouth,High Blood Pressure,moderate,Respiratory
+Malaria,High Fever,Chills,Sweating,Headache,Nausea,Vomiting,Muscle Pain,Fatigue,Abdominal Pain,Diarrhea,severe,Infectious Disease
+Dengue Fever,High Fever,Severe Headache,Eye Pain,Muscle Pain,Joint Pain,Nausea,Vomiting,Rash,Fatigue,Bleeding Gums,severe,Infectious Disease
+Tuberculosis,Persistent Cough,Coughing Blood,Chest Pain,Fatigue,Weight Loss,Night Sweats,Fever,Chills,Loss of Appetite,Weakness,severe,Infectious Disease
+Chickenpox,Itchy Rash,Fluid-filled Blisters,Fever,Fatigue,Loss of Appetite,Headache,Body Aches,Irritability,Red Spots,Scabs,moderate,Infectious Disease
+Measles,High Fever,Cough,Runny Nose,Red Eyes,White Spots in Mouth,Red Rash,Sore Throat,Muscle Pain,Fatigue,Light Sensitivity,moderate,Infectious Disease
+Mumps,Swollen Salivary Glands,Fever,Headache,Muscle Aches,Fatigue,Loss of Appetite,Pain While Chewing,Pain While Swallowing,Jaw Pain,Weakness,moderate,Infectious Disease
+Hepatitis A,Fatigue,Nausea,Abdominal Pain,Loss of Appetite,Low-grade Fever,Dark Urine,Clay-colored Stool,Joint Pain,Jaundice,Itching,moderate,Infectious Disease
+Hepatitis B,Fatigue,Abdominal Pain,Dark Urine,Fever,Joint Pain,Loss of Appetite,Nausea,Vomiting,Jaundice,Clay-colored Stool,severe,Infectious Disease
+Lyme Disease,Bullseye Rash,Fever,Chills,Fatigue,Body Aches,Headache,Neck Stiffness,Joint Pain,Swollen Lymph Nodes,Dizziness,moderate,Infectious Disease
+Meningitis,Severe Headache,Stiff Neck,High Fever,Sensitivity to Light,Confusion,Nausea,Vomiting,Sleepiness,Loss of Appetite,Skin Rash,severe,Neurological
+Conjunctivitis,Red Eyes,Itchy Eyes,Watery Eyes,Discharge,Crusting,Swollen Eyelids,Sensitivity to Light,Burning Sensation,Blurred Vision,Foreign Body Sensation,mild,Eye Disorder
+Glaucoma,Eye Pain,Blurred Vision,Rainbow Halos,Nausea,Vomiting,Severe Headache,Red Eyes,Vision Loss,Tunnel Vision,Eye Pressure,severe,Eye Disorder
+Cataracts,Blurred Vision,Faded Colors,Glare Sensitivity,Poor Night Vision,Double Vision,Frequent Prescription Changes,Cloudy Vision,Difficulty Reading,Halos Around Lights,Dimmed Vision,moderate,Eye Disorder
+Tinnitus,Ringing in Ears,Buzzing Sounds,Hissing Sounds,Clicking Sounds,Difficulty Concentrating,Sleep Disturbances,Anxiety,Depression,Hearing Loss,Dizziness,mild,Ear Disorder
+Vertigo,Spinning Sensation,Balance Problems,Nausea,Vomiting,Sweating,Headache,Ringing in Ears,Hearing Loss,Jerking Eye Movements,Lightheadedness,moderate,Ear Disorder
+Celiac Disease,Diarrhea,Bloating,Gas,Fatigue,Weight Loss,Anemia,Bone Pain,Itchy Rash,Nausea,Constipation,moderate,Gastrointestinal
+Lactose Intolerance,Bloating,Diarrhea,Gas,Abdominal Cramps,Nausea,Rumbling Stomach,Vomiting,Headache,Fatigue,Weakness,mild,Gastrointestinal
+Appendicitis,Sudden Pain Near Navel,Pain Moving to Lower Right,Worsening Pain,Nausea,Vomiting,Loss of Appetite,Low-grade Fever,Inability to Pass Gas,Abdominal Swelling,Constipation,severe,Gastrointestinal
+Gallstones,Sudden Severe Pain,Upper Right Abdomen Pain,Back Pain,Right Shoulder Pain,Nausea,Vomiting,Indigestion,Bloating,Clay-colored Stools,Jaundice,severe,Gastrointestinal

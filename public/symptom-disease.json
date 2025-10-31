@@ -1,0 +1,103 @@
+{
+  "diseases": [
+    {
+      "id": "common_cold",
+      "name": "Common Cold",
+      "symptoms": ["cough", "sore_throat", "runny_nose", "sneezing", "fatigue"],
+      "severity": "mild",
+      "description": "A viral infection of the upper respiratory tract"
+    },
+    {
+      "id": "flu",
+      "name": "Influenza (Flu)",
+      "symptoms": ["fever", "cough", "body_aches", "fatigue", "sore_throat", "headache"],
+      "severity": "moderate",
+      "description": "A contagious respiratory illness caused by influenza viruses"
+    },
+    {
+      "id": "covid19",
+      "name": "COVID-19",
+      "symptoms": ["fever", "cough", "fatigue", "loss_of_taste", "loss_of_smell", "difficulty_breathing"],
+      "severity": "moderate",
+      "description": "A respiratory illness caused by the SARS-CoV-2 virus"
+    },
+    {
+      "id": "allergies",
+      "name": "Allergies",
+      "symptoms": ["sneezing", "runny_nose", "itchy_eyes", "cough", "fatigue"],
+      "severity": "mild",
+      "description": "An immune system reaction to a foreign substance"
+    },
+    {
+      "id": "asthma",
+      "name": "Asthma",
+      "symptoms": ["difficulty_breathing", "chest_tightness", "cough", "wheezing"],
+      "severity": "moderate",
+      "description": "A chronic respiratory condition characterized by airway inflammation"
+    },
+    {
+      "id": "bronchitis",
+      "name": "Bronchitis",
+      "symptoms": ["cough", "mucus_production", "fatigue", "shortness_of_breath", "chest_discomfort"],
+      "severity": "moderate",
+      "description": "Inflammation of the bronchial tubes that carry air to the lungs"
+    },
+    {
+      "id": "pneumonia",
+      "name": "Pneumonia",
+      "symptoms": ["fever", "cough", "chest_pain", "difficulty_breathing", "fatigue"],
+      "severity": "severe",
+      "description": "An infection that inflames the air sacs in the lungs"
+    },
+    {
+      "id": "migraine",
+      "name": "Migraine",
+      "symptoms": ["headache", "nausea", "sensitivity_to_light", "vomiting"],
+      "severity": "moderate",
+      "description": "A neurological condition characterized by intense headaches"
+    },
+    {
+      "id": "gastroenteritis",
+      "name": "Gastroenteritis",
+      "symptoms": ["nausea", "vomiting", "diarrhea", "abdominal_pain", "fever"],
+      "severity": "moderate",
+      "description": "Inflammation of the stomach and intestines, often called stomach flu"
+    },
+    {
+      "id": "urinary_tract_infection",
+      "name": "Urinary Tract Infection (UTI)",
+      "symptoms": ["painful_urination", "frequent_urination", "urgency", "cloudy_urine"],
+      "severity": "mild",
+      "description": "An infection in any part of the urinary system"
+    }
+  ],
+  "symptoms": [
+    { "id": "fever", "name": "Fever", "category": "general" },
+    { "id": "cough", "name": "Cough", "category": "respiratory" },
+    { "id": "sore_throat", "name": "Sore Throat", "category": "respiratory" },
+    { "id": "runny_nose", "name": "Runny Nose", "category": "respiratory" },
+    { "id": "sneezing", "name": "Sneezing", "category": "respiratory" },
+    { "id": "fatigue", "name": "Fatigue", "category": "general" },
+    { "id": "body_aches", "name": "Body Aches", "category": "general" },
+    { "id": "headache", "name": "Headache", "category": "general" },
+    { "id": "loss_of_taste", "name": "Loss of Taste", "category": "sensory" },
+    { "id": "loss_of_smell", "name": "Loss of Smell", "category": "sensory" },
+    { "id": "difficulty_breathing", "name": "Difficulty Breathing", "category": "respiratory" },
+    { "id": "itchy_eyes", "name": "Itchy Eyes", "category": "general" },
+    { "id": "chest_tightness", "name": "Chest Tightness", "category": "respiratory" },
+    { "id": "wheezing", "name": "Wheezing", "category": "respiratory" },
+    { "id": "mucus_production", "name": "Mucus Production", "category": "respiratory" },
+    { "id": "shortness_of_breath", "name": "Shortness of Breath", "category": "respiratory" },
+    { "id": "chest_pain", "name": "Chest Pain", "category": "general" },
+    { "id": "nausea", "name": "Nausea", "category": "digestive" },
+    { "id": "sensitivity_to_light", "name": "Sensitivity to Light", "category": "general" },
+    { "id": "vomiting", "name": "Vomiting", "category": "digestive" },
+    { "id": "diarrhea", "name": "Diarrhea", "category": "digestive" },
+    { "id": "abdominal_pain", "name": "Abdominal Pain", "category": "digestive" },
+    { "id": "painful_urination", "name": "Painful Urination", "category": "urinary" },
+    { "id": "frequent_urination", "name": "Frequent Urination", "category": "urinary" },
+    { "id": "urgency", "name": "Urinary Urgency", "category": "urinary" },
+    { "id": "cloudy_urine", "name": "Cloudy Urine", "category": "urinary" },
+    { "id": "chest_discomfort", "name": "Chest Discomfort", "category": "general" }
+  ]
+}
