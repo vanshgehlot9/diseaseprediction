@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { Calendar, Clock, TrendingUp, Download, Trash2 } from "lucide-react"
+import { Calendar, Clock, TrendingUp, Download, Trash2, History, FileText } from "lucide-react"
 import { format } from "date-fns"
 
 interface HistoryEntry {
@@ -67,9 +67,12 @@ export function SymptomHistory() {
 
   if (isLoading) {
     return (
-      <Card>
+      <Card className="medical-card">
         <CardContent className="pt-6">
-          <div className="text-center py-8 text-gray-500">Loading history...</div>
+          <div className="text-center py-12">
+            <div className="spinner-medical w-12 h-12 mx-auto mb-4"></div>
+            <p className="text-gray-600 dark:text-gray-400">Loading history...</p>
+          </div>
         </CardContent>
       </Card>
     )
@@ -77,16 +80,36 @@ export function SymptomHistory() {
 
   if (history.length === 0) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Symptom History</CardTitle>
-          <CardDescription>Track your past symptom checks and predictions</CardDescription>
+      <Card className="medical-card card-hover border-2 border-[#E3F2FD]">
+        <CardHeader className="bg-gradient-to-r from-[#E3F2FD] to-white dark:from-gray-800 dark:to-gray-700">
+          <div className="flex items-center gap-3">
+            <div className="pulse-medical">
+              <History className="h-8 w-8 text-[#4FA9D0]" />
+            </div>
+            <div>
+              <CardTitle className="text-2xl bg-gradient-to-r from-[#4FA9D0] to-[#1976D2] bg-clip-text text-transparent">
+                Symptom History
+              </CardTitle>
+              <CardDescription className="text-base">
+                Track your past symptom checks and predictions
+              </CardDescription>
+            </div>
+          </div>
         </CardHeader>
         <CardContent>
-          <div className="text-center py-12">
-            <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-3" />
-            <p className="text-gray-600">No history yet</p>
-            <p className="text-sm text-gray-500 mt-1">Your past symptom checks will appear here</p>
+          <div className="text-center py-16 fade-in-up">
+            <div className="pulse-medical inline-block mb-4">
+              <Calendar className="h-16 w-16 text-[#4FA9D0] mx-auto" />
+            </div>
+            <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-2">
+              No History Yet
+            </h3>
+            <p className="text-gray-600 dark:text-gray-400">
+              Your past symptom checks will appear here
+            </p>
+            <p className="text-sm text-gray-500 dark:text-gray-500 mt-2">
+              Start by checking your symptoms to build your health history
+            </p>
           </div>
         </CardContent>
       </Card>
@@ -94,70 +117,111 @@ export function SymptomHistory() {
   }
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="medical-card card-hover border-2 border-[#E3F2FD]">
+      <CardHeader className="bg-gradient-to-r from-[#E3F2FD] to-white dark:from-gray-800 dark:to-gray-700">
         <div className="flex justify-between items-start">
-          <div>
-            <CardTitle>Symptom History</CardTitle>
-            <CardDescription>{history.length} past check{history.length !== 1 ? 's' : ''}</CardDescription>
+          <div className="flex items-center gap-3">
+            <div className="pulse-medical">
+              <History className="h-8 w-8 text-[#4FA9D0]" />
+            </div>
+            <div>
+              <CardTitle className="text-2xl bg-gradient-to-r from-[#4FA9D0] to-[#1976D2] bg-clip-text text-transparent">
+                Symptom History
+              </CardTitle>
+              <CardDescription className="text-base">
+                {history.length} past check{history.length !== 1 ? 's' : ''} recorded
+              </CardDescription>
+            </div>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={exportHistory}>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={exportHistory}
+              className="border-2 border-[#4FA9D0] hover:bg-[#E3F2FD] transition-all"
+            >
               <Download className="h-4 w-4 mr-1" />
               Export
             </Button>
-            <Button variant="outline" size="sm" onClick={clearAll}>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              onClick={clearAll}
+              className="border-2 border-[#FF4D4D] hover:bg-red-50 hover:text-[#FF4D4D] transition-all"
+            >
               <Trash2 className="h-4 w-4 mr-1" />
               Clear All
             </Button>
           </div>
         </div>
       </CardHeader>
-      <CardContent>
-        <Accordion type="single" collapsible className="space-y-2">
+      <CardContent className="pt-6">
+        <Accordion type="single" collapsible className="space-y-3">
           {history.map((entry, index) => (
-            <AccordionItem key={entry.id} value={entry.id} className="border rounded-lg px-4">
-              <AccordionTrigger className="hover:no-underline">
+            <AccordionItem 
+              key={entry.id} 
+              value={entry.id} 
+              className="medical-card border-2 border-[#E3F2FD] rounded-xl px-5 hover:border-[#4FA9D0] transition-all"
+            >
+              <AccordionTrigger className="hover:no-underline py-4">
                 <div className="flex items-center justify-between w-full mr-4">
-                  <div className="text-left">
-                    <div className="font-medium">
-                      Check #{history.length - index}
+                  <div className="text-left flex items-center gap-3">
+                    <div className="bg-gradient-to-r from-[#4FA9D0] to-[#1976D2] text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm">
+                      #{history.length - index}
                     </div>
-                    <div className="text-sm text-gray-500 flex items-center gap-3 mt-1">
-                      <span className="flex items-center gap-1">
-                        <Clock className="h-3 w-3" />
-                        {format(new Date(entry.timestamp), 'MMM dd, yyyy HH:mm')}
-                      </span>
-                      <span>{entry.symptoms.length} symptom{entry.symptoms.length !== 1 ? 's' : ''}</span>
+                    <div>
+                      <div className="font-semibold text-gray-800 dark:text-gray-100">
+                        Health Check #{history.length - index}
+                      </div>
+                      <div className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-3 mt-1">
+                        <span className="flex items-center gap-1.5">
+                          <Clock className="h-3.5 w-3.5 text-[#4FA9D0]" />
+                          {format(new Date(entry.timestamp), 'MMM dd, yyyy HH:mm')}
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          <FileText className="h-3.5 w-3.5 text-[#4FA9D0]" />
+                          {entry.symptoms.length} symptom{entry.symptoms.length !== 1 ? 's' : ''}
+                        </span>
+                      </div>
                     </div>
                   </div>
                   {entry.predictions.length > 0 && (
-                    <Badge variant="outline" className="ml-auto mr-2">
+                    <Badge className="ml-auto mr-2 bg-gradient-to-r from-[#4FA9D0] to-[#1976D2] text-white border-none">
                       {entry.predictions[0].name}
                     </Badge>
                   )}
                 </div>
               </AccordionTrigger>
               <AccordionContent>
-                <div className="space-y-4 pt-2">
+                <div className="space-y-5 pt-4 pb-2 border-t border-[#E3F2FD]">
                   {/* Patient Info */}
                   {entry.patientInfo && (
-                    <div className="flex gap-4 text-sm">
+                    <div className="flex gap-4 text-sm bg-gradient-to-r from-[#E3F2FD] to-white dark:from-gray-800 dark:to-gray-700 p-3 rounded-lg">
                       {entry.patientInfo.age && (
-                        <span className="text-gray-600">Age: {entry.patientInfo.age}</span>
+                        <span className="text-gray-700 dark:text-gray-300 font-medium">
+                          Age: <span className="text-[#4FA9D0]">{entry.patientInfo.age}</span>
+                        </span>
                       )}
                       {entry.patientInfo.gender && entry.patientInfo.gender !== 'prefer-not-to-say' && (
-                        <span className="text-gray-600 capitalize">Gender: {entry.patientInfo.gender}</span>
+                        <span className="text-gray-700 dark:text-gray-300 font-medium capitalize">
+                          Gender: <span className="text-[#4FA9D0]">{entry.patientInfo.gender}</span>
+                        </span>
                       )}
                     </div>
                   )}
 
                   {/* Symptoms */}
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Symptoms Reported:</h4>
+                    <h4 className="font-semibold text-base mb-3 flex items-center gap-2">
+                      <FileText className="h-4 w-4 text-[#4FA9D0]" />
+                      Symptoms Reported:
+                    </h4>
                     <div className="flex flex-wrap gap-2">
                       {entry.symptoms.map((symptom, idx) => (
-                        <Badge key={idx} variant="secondary">
+                        <Badge 
+                          key={idx} 
+                          className="bg-gradient-to-r from-[#E3F2FD] to-white dark:from-gray-700 dark:to-gray-800 text-gray-700 dark:text-gray-200 border border-[#4FA9D0] px-3 py-1"
+                        >
                           {symptom}
                         </Badge>
                       ))}
@@ -167,23 +231,28 @@ export function SymptomHistory() {
                   {/* Predictions */}
                   {entry.predictions.length > 0 && (
                     <div>
-                      <h4 className="font-medium text-sm mb-2">Top Predictions:</h4>
-                      <div className="space-y-2">
+                      <h4 className="font-semibold text-base mb-3 flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-[#4FA9D0]" />
+                        Top Predictions:
+                      </h4>
+                      <div className="space-y-3">
                         {entry.predictions.slice(0, 3).map((pred, idx) => (
-                          <div key={idx} className="flex items-center justify-between p-2 bg-gray-50 rounded">
-                            <span className="text-sm">{pred.name}</span>
-                            <div className="flex items-center gap-2">
+                          <div 
+                            key={idx} 
+                            className="flex items-center justify-between p-4 bg-gradient-to-r from-[#E3F2FD] to-white dark:from-gray-800 dark:to-gray-700 rounded-xl border border-[#4FA9D0] card-hover"
+                          >
+                            <span className="text-sm font-medium text-gray-800 dark:text-gray-100">{pred.name}</span>
+                            <div className="flex items-center gap-3">
                               <Badge 
-                                variant="outline"
                                 className={
-                                  pred.severity === 'severe' ? 'border-red-500 text-red-700' :
-                                  pred.severity === 'moderate' ? 'border-yellow-500 text-yellow-700' :
-                                  'border-green-500 text-green-700'
+                                  pred.severity === 'severe' ? 'bg-gradient-to-r from-red-100 to-red-50 text-red-700 border border-red-300' :
+                                  pred.severity === 'moderate' ? 'bg-gradient-to-r from-yellow-100 to-yellow-50 text-yellow-700 border border-yellow-300' :
+                                  'bg-gradient-to-r from-green-100 to-green-50 text-green-700 border border-green-300'
                                 }
                               >
                                 {pred.severity}
                               </Badge>
-                              <span className="text-sm font-medium">{pred.confidence}%</span>
+                              <span className="text-sm font-bold text-[#4FA9D0]">{pred.confidence}%</span>
                             </div>
                           </div>
                         ))}
@@ -191,12 +260,12 @@ export function SymptomHistory() {
                     </div>
                   )}
 
-                  <div className="flex justify-end pt-2">
+                  <div className="flex justify-end pt-4 border-t border-[#E3F2FD]">
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => deleteEntry(entry.id)}
-                      className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                      className="text-[#FF4D4D] hover:text-white hover:bg-[#FF4D4D] transition-all"
                     >
                       <Trash2 className="h-4 w-4 mr-1" />
                       Delete

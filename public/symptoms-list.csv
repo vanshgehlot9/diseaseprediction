@@ -1,0 +1,31 @@
+id,symptom,category,commonality
+1,Fever,General,90
+2,Cough,Respiratory,85
+3,Fatigue,General,80
+4,Headache,Neurological,85
+5,Sore Throat,Respiratory,70
+6,Runny Nose,Respiratory,75
+7,Sneezing,Respiratory,65
+8,Body Aches,General,70
+9,Nausea,Gastrointestinal,60
+10,Vomiting,Gastrointestinal,50
+11,Diarrhea,Gastrointestinal,55
+12,Difficulty Breathing,Respiratory,45
+13,Chest Pain,Cardiovascular,40
+14,Dizziness,Neurological,50
+15,Abdominal Pain,Gastrointestinal,60
+16,Chills,General,55
+17,Sweating,General,50
+18,Shortness of Breath,Respiratory,45
+19,Wheezing,Respiratory,35
+20,Congestion,Respiratory,70
+21,Loss of Taste,Neurological,30
+22,Loss of Smell,Neurological,30
+23,Muscle Pain,General,60
+24,Weakness,General,65
+25,Sensitivity to Light,Neurological,40
+26,Sensitivity to Sound,Neurological,35
+27,Blurred Vision,Vision,40
+28,Rapid Heartbeat,Cardiovascular,45
+29,Irregular Heartbeat,Cardiovascular,30
+30,Pale Skin,General,35

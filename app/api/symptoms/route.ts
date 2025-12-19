@@ -1,21 +1,57 @@
-import { NextResponse } from "next/server"
-import { getAllUniqueSymptoms, getSymptomsByCategory } from "@/lib/csv-loader"
+import { NextRequest, NextResponse } from 'next/server'
+
+const PYTHON_BACKEND_URL = process.env.PYTHON_BACKEND_URL || 'http://localhost:5000'
 
 export async function GET() {
   try {
-    const allSymptoms = getAllUniqueSymptoms()
-    const categorized = getSymptomsByCategory()
-
-    return NextResponse.json({
-      success: true,
-      symptoms: allSymptoms,
-      categorized,
-      total: allSymptoms.length,
+    console.log('Fetching symptoms from Python backend:', PYTHON_BACKEND_URL)
+    
+    const response = await fetch(`${PYTHON_BACKEND_URL}/api/symptoms`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
     })
+
+    if (!response.ok) {
+      const errorText = await response.text()
+      console.error('Python backend error:', errorText)
+      
+      let errorData
+      try {
+        errorData = JSON.parse(errorText)
+      } catch {
+        errorData = { error: errorText || 'Failed to get symptoms from backend' }
+      }
+
+      return NextResponse.json(
+        errorData,
+        { status: response.status }
+      )
+    }
+
+    const data = await response.json()
+    return NextResponse.json(data)
+    
   } catch (error) {
-    console.error("Error loading symptoms:", error)
+    console.error('API route error:', error)
+    
+    if (error instanceof TypeError && error.message.includes('fetch')) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Python backend is not running. Please start the backend server.',
+          details: 'Run: cd python-backend && python app.py'
+        },
+        { status: 503 }
+      )
+    }
+
     return NextResponse.json(
-      { error: "Failed to load symptoms" },
+      {
+        success: false,
+        error: error instanceof Error ? error.message : 'An unexpected error occurred',
+      },
       { status: 500 }
     )
   }

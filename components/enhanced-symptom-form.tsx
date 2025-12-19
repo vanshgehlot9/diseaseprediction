@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Mic, MicOff, Trash2, Info } from "lucide-react"
+import { Mic, MicOff, Trash2, Info, Activity, User, Loader2 } from "lucide-react"
 import { Textarea } from "@/components/ui/textarea"
 import { Input } from "@/components/ui/input"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
@@ -78,7 +78,7 @@ export function EnhancedSymptomForm({ onSubmit, isLoading = false }: EnhancedSym
     if (searchTerm.trim() === "") {
       setFilteredSymptoms(symptoms)
     } else {
-      const filtered = symptoms.filter((symptom) => 
+      const filtered = symptoms.filter((symptom) =>
         symptom.name.toLowerCase().includes(searchTerm.toLowerCase())
       )
       setFilteredSymptoms(filtered)
@@ -154,7 +154,7 @@ export function EnhancedSymptomForm({ onSubmit, isLoading = false }: EnhancedSym
 
     recognition.onstart = () => setIsListening(true)
     recognition.onend = () => setIsListening(false)
-    
+
     recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript
       setNlInput(prev => prev + ' ' + transcript)
@@ -177,7 +177,7 @@ export function EnhancedSymptomForm({ onSubmit, isLoading = false }: EnhancedSym
       if (data.symptoms && Array.isArray(data.symptoms)) {
         // Add extracted symptoms
         data.symptoms.forEach((symptom: any) => {
-          const matchingSymptom = symptoms.find(s => 
+          const matchingSymptom = symptoms.find(s =>
             s.name.toLowerCase() === symptom.name.toLowerCase()
           )
           if (matchingSymptom) {
@@ -204,19 +204,38 @@ export function EnhancedSymptomForm({ onSubmit, isLoading = false }: EnhancedSym
   )
 
   return (
-    <Card className="w-full">
-      <CardHeader>
-        <CardTitle className="text-2xl">Enhanced Symptom Checker</CardTitle>
-        <CardDescription>Provide detailed symptom information for better predictions</CardDescription>
+    <Card className="w-full border-none shadow-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#4FA9D0] to-[#1976D2]" />
+      <CardHeader className="pb-4 border-b border-slate-100 dark:border-slate-800">
+        <CardTitle className="text-2xl font-bold bg-gradient-to-r from-[#4FA9D0] to-[#1976D2] bg-clip-text text-transparent flex items-center gap-2">
+          <Activity className="h-6 w-6 text-[#4FA9D0]" />
+          Symptom Analysis
+        </CardTitle>
+        <CardDescription className="text-slate-500 dark:text-slate-400">
+          Enter your symptoms below for a comprehensive AI health assessment.
+        </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="pt-6">
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Patient Demographics */}
-          <div className="space-y-4 p-4 bg-gray-50 rounded-lg">
-            <h3 className="font-semibold text-sm">Patient Information (Optional)</h3>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="age">Age: {age}</Label>
+          {/* Patient Demographics */}
+          <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-5 border border-slate-100 dark:border-slate-700 transition-all hover:border-[#4FA9D0]/30">
+            <div className="flex items-center gap-2 mb-4">
+              <div className="p-1.5 rounded-lg bg-[#4FA9D0]/10 text-[#4FA9D0]">
+                <User className="h-4 w-4" />
+              </div>
+              <h3 className="font-semibold text-slate-700 dark:text-slate-200">
+                Patient Details
+              </h3>
+              <Badge variant="secondary" className="ml-auto text-xs font-normal">Optional</Badge>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-3">
+                <div className="flex justify-between">
+                  <Label htmlFor="age" className="text-slate-600 dark:text-slate-400">Age</Label>
+                  <span className="text-sm font-medium text-slate-900 dark:text-slate-200">{age} years</span>
+                </div>
                 <Slider
                   id="age"
                   min={1}
@@ -224,13 +243,13 @@ export function EnhancedSymptomForm({ onSubmit, isLoading = false }: EnhancedSym
                   step={1}
                   value={[age]}
                   onValueChange={(value) => setAge(value[0])}
-                  className="mt-2"
+                  className="py-2"
                 />
               </div>
-              <div>
-                <Label htmlFor="gender">Gender</Label>
+              <div className="space-y-2">
+                <Label htmlFor="gender" className="text-slate-600 dark:text-slate-400">Gender</Label>
                 <Select value={gender} onValueChange={setGender}>
-                  <SelectTrigger id="gender">
+                  <SelectTrigger id="gender" className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -245,51 +264,82 @@ export function EnhancedSymptomForm({ onSubmit, isLoading = false }: EnhancedSym
           </div>
 
           {/* Tabs for different input methods */}
-          <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="select">Select Symptoms</TabsTrigger>
-              <TabsTrigger value="describe">Describe Symptoms</TabsTrigger>
+          {/* Tabs for different input methods */}
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <TabsList className="grid w-full grid-cols-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+              <TabsTrigger
+                value="select"
+                className="rounded-lg data-[state=active]:bg-white dark:data-[state=active]:bg-slate-700 data-[state=active]:text-[#4FA9D0] data-[state=active]:shadow-sm transition-all duration-200"
+              >
+                Select Symptoms
+              </TabsTrigger>
+              <TabsTrigger
+                value="describe"
+                className="rounded-lg data-[state=active]:bg-white dark:data-[state=active]:bg-slate-700 data-[state=active]:text-[#4FA9D0] data-[state=active]:shadow-sm transition-all duration-200"
+              >
+                Describe Symptoms
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="select" className="space-y-4 mt-4">
               {/* Search Bar */}
-              <div>
-                <Label>Search Symptoms</Label>
-                <Input
-                  type="text"
-                  placeholder="Search symptoms..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="mt-1"
-                />
+              <div className="relative">
+                <Label className="text-slate-600 dark:text-slate-400 mb-2 block">Search Symptoms</Label>
+                <div className="relative">
+                  <Input
+                    type="text"
+                    placeholder="Type to find symptoms (e.g., headache, fever)..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="pl-10 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus:ring-[#4FA9D0] focus:border-[#4FA9D0]"
+                  />
+                  <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+                  </div>
+                </div>
               </div>
 
               {/* Selected Symptoms with Details */}
               {selectedSymptoms.size > 0 && (
-                <div>
-                  <Label>Selected Symptoms ({selectedSymptoms.size})</Label>
-                  <div className="space-y-2 mt-2">
+                <div className="bg-blue-50/50 dark:bg-blue-900/10 rounded-xl p-4 border border-blue-100 dark:border-blue-900/30">
+                  <div className="flex items-center justify-between mb-3">
+                    <Label className="text-blue-900 dark:text-blue-100 font-semibold flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full bg-blue-500" />
+                      Selected Symptoms ({selectedSymptoms.size})
+                    </Label>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={handleClear}
+                      className="h-8 text-blue-600 hover:text-blue-700 hover:bg-blue-100 dark:text-blue-400 dark:hover:bg-blue-900/50"
+                    >
+                      Clear All
+                    </Button>
+                  </div>
+                  <div className="space-y-2">
                     {Array.from(selectedSymptoms.entries()).map(([id, detail]) => (
-                      <div key={id} className="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-200">
+                      <div key={id} className="group flex items-center justify-between p-3 bg-white dark:bg-slate-800 rounded-lg border border-blue-100 dark:border-slate-700 shadow-sm transition-all hover:shadow-md hover:border-blue-200 dark:hover:border-blue-800">
                         <div className="flex-1">
-                          <div className="font-medium text-sm">{detail.name}</div>
-                          <div className="text-xs text-gray-600 mt-1">
-                            <span className={`inline-block px-2 py-0.5 rounded ${
-                              detail.severity === 'severe' ? 'bg-red-100 text-red-800' :
-                              detail.severity === 'moderate' ? 'bg-yellow-100 text-yellow-800' :
-                              'bg-green-100 text-green-800'
-                            }`}>
+                          <div className="font-medium text-slate-800 dark:text-slate-200">{detail.name}</div>
+                          <div className="flex items-center gap-2 mt-1.5">
+                            <Badge variant="outline" className={`
+                              ${detail.severity === 'severe' ? 'text-red-600 border-red-200 bg-red-50 dark:bg-red-900/20' :
+                                detail.severity === 'moderate' ? 'text-amber-600 border-amber-200 bg-amber-50 dark:bg-amber-900/20' :
+                                  'text-green-600 border-green-200 bg-green-50 dark:bg-green-900/20'}
+                            `}>
                               {detail.severity}
-                            </span>
-                            <span className="ml-2">{detail.duration}</span>
+                            </Badge>
+                            <Badge variant="outline" className="text-slate-500 border-slate-200 bg-slate-50 dark:bg-slate-800 dark:border-slate-700">
+                              {detail.duration}
+                            </Badge>
                           </div>
                         </div>
                         <Button
                           type="button"
                           variant="ghost"
-                          size="sm"
+                          size="icon"
                           onClick={() => removeSymptom(id)}
-                          className="ml-2"
+                          className="text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 opacity-0 group-hover:opacity-100 transition-opacity"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -301,19 +351,20 @@ export function EnhancedSymptomForm({ onSubmit, isLoading = false }: EnhancedSym
 
               {/* Symptom Configuration Modal */}
               {currentSymptomConfig && (
-                <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg space-y-3">
+                <div className="p-5 bg-gradient-to-r from-[#E3F2FD] to-white dark:from-gray-700 dark:to-gray-800 border-2 border-[#4FA9D0] rounded-xl space-y-4 shadow-lg">
                   <div className="flex justify-between items-center">
-                    <h4 className="font-semibold">Configure Symptom</h4>
+                    <h4 className="font-bold text-lg text-gray-800 dark:text-gray-100">Configure Symptom Details</h4>
                     <Button
                       type="button"
                       variant="ghost"
                       size="sm"
                       onClick={() => setCurrentSymptomConfig(null)}
+                      className="hover:bg-red-100 hover:text-red-600"
                     >
                       Cancel
                     </Button>
                   </div>
-                  
+
                   <div>
                     <Label>Severity</Label>
                     <Select
@@ -381,18 +432,20 @@ export function EnhancedSymptomForm({ onSubmit, isLoading = false }: EnhancedSym
                     {searchTerm.trim() === "" ? (
                       Object.entries(groupedSymptoms).map(([category, categorySymptoms]) => (
                         <div key={category}>
-                          <h3 className="text-sm font-semibold text-gray-600 capitalize mb-2">{category}</h3>
+                          <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 capitalize mb-3 flex items-center gap-2">
+                            <div className="w-2 h-2 rounded-full bg-[#4FA9D0]"></div>
+                            {category}
+                          </h3>
                           <div className="grid grid-cols-2 gap-2">
                             {(categorySymptoms as any[]).map((symptom: any) => (
                               <button
                                 key={symptom.id}
                                 type="button"
                                 onClick={() => toggleSymptom(symptom.id)}
-                                className={`p-2 rounded-lg border-2 transition-all text-sm font-medium ${
-                                  selectedSymptoms.has(symptom.id)
-                                    ? "bg-red-500 text-white border-red-600"
-                                    : "bg-white text-gray-700 border-gray-300 hover:border-red-400"
-                                }`}
+                                className={`p-3 rounded-xl border-2 transition-all text-sm font-medium shadow-sm hover:shadow-md ${selectedSymptoms.has(symptom.id)
+                                    ? "bg-gradient-to-r from-[#4FA9D0] to-[#1976D2] text-white border-[#4FA9D0] scale-95"
+                                    : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:border-[#4FA9D0]"
+                                  }`}
                               >
                                 {symptom.name}
                               </button>
@@ -407,13 +460,12 @@ export function EnhancedSymptomForm({ onSubmit, isLoading = false }: EnhancedSym
                             key={symptom.id}
                             type="button"
                             onClick={() => toggleSymptom(symptom.id)}
-                            className={`p-2 rounded-lg border-2 transition-all text-sm font-medium ${
-                              selectedSymptoms.has(symptom.id)
-                                ? "bg-red-500 text-white border-red-600"
-                                : "bg-white text-gray-700 border-gray-300 hover:border-red-400"
-                            }`}
+                            className={`p-3 rounded-xl border text-left transition-all duration-200 ${selectedSymptoms.has(symptom.id)
+                                ? "bg-[#4FA9D0] text-white border-[#4FA9D0] shadow-md transform scale-[0.98]"
+                                : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-[#4FA9D0] hover:shadow-sm"
+                              }`}
                           >
-                            {symptom.name}
+                            <span className="text-sm font-medium block truncate">{symptom.name}</span>
                           </button>
                         ))}
                       </div>
@@ -470,21 +522,24 @@ export function EnhancedSymptomForm({ onSubmit, isLoading = false }: EnhancedSym
           </Tabs>
 
           {/* Action Buttons */}
-          <div className="flex gap-3 pt-4">
+          {/* Action Buttons */}
+          <div className="pt-4">
             <Button
               type="submit"
-              className="flex-1 bg-red-500 hover:bg-red-600"
+              className="w-full bg-gradient-to-r from-[#4FA9D0] to-[#1976D2] hover:from-[#4FA9D0] hover:to-[#1565C0] text-white text-lg py-6 rounded-xl font-semibold shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 transition-all duration-300"
               disabled={selectedSymptoms.size === 0 || isLoading}
             >
-              {isLoading ? "Analyzing..." : "Get Predictions"}
-            </Button>
-            <Button 
-              type="button" 
-              variant="outline" 
-              onClick={handleClear} 
-              disabled={selectedSymptoms.size === 0}
-            >
-              Clear All
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                  Analyzing Symptoms...
+                </>
+              ) : (
+                <>
+                  <Activity className="mr-2 h-5 w-5" />
+                  Generate Health Report
+                </>
+              )}
             </Button>
           </div>
         </form>

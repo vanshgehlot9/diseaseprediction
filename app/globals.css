@@ -4,35 +4,48 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* Medical Theme - Light Blue Primary */
+  --medical-blue: #4FA9D0;
+  --medical-blue-light: #E3F2FD;
+  --medical-blue-dark: #1976D2;
+  --medical-green: #39B54A;
+  --medical-red: #FF4D4D;
+  
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  
+  /* Updated primary to medical blue */
+  --primary: oklch(0.65 0.12 220);
+  --primary-foreground: oklch(1 0 0);
+  
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  
+  /* Medical green accent */
+  --accent: oklch(0.7 0.15 145);
+  --accent-foreground: oklch(1 0 0);
+  
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: oklch(0.65 0.12 220);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
+  --radius: 0.75rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.65 0.12 220);
+  --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
@@ -121,5 +134,176 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
+}
+
+/* Medical Theme Custom Styles */
+.medical-gradient {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E3F2FD 50%, #B3E5FC 100%);
+}
+
+.dark .medical-gradient {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+}
+
+/* Card Animations */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -10px rgba(79, 169, 208, 0.3);
+}
+
+/* Pulse Animation for Medical Icons */
+@keyframes pulse-medical {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.pulse-medical {
+  animation: pulse-medical 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Heartbeat Animation */
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  10%, 30% {
+    transform: scale(1.1);
+  }
+  20%, 40% {
+    transform: scale(1);
+  }
+}
+
+.heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Fade In Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(79, 169, 208, 0.1), transparent);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Medical Button Styles */
+.btn-medical-primary {
+  background: linear-gradient(135deg, #4FA9D0 0%, #1976D2 100%);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-medical-primary:hover {
+  background: linear-gradient(135deg, #1976D2 0%, #0D47A1 100%);
+  box-shadow: 0 8px 16px rgba(79, 169, 208, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-medical-success {
+  background: linear-gradient(135deg, #39B54A 0%, #2E7D32 100%);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-medical-success:hover {
+  background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+  box-shadow: 0 8px 16px rgba(57, 181, 74, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Medical Card Styles */
+.medical-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #E3F2FD;
+  transition: all 0.3s ease;
+}
+
+.dark .medical-card {
+  background: #1E293B;
+  border-color: #334155;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.medical-card:hover {
+  box-shadow: 0 8px 24px rgba(79, 169, 208, 0.15);
+  border-color: #4FA9D0;
+}
+
+/* Loading Spinner Medical Theme */
+.spinner-medical {
+  border: 3px solid #E3F2FD;
+  border-top-color: #4FA9D0;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Badge Pulse */
+.badge-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Severity Colors */
+.severity-mild {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+  color: #2E7D32;
+  border-left: 4px solid #39B54A;
+}
+
+.severity-moderate {
+  background: linear-gradient(135deg, #FFF9C4 0%, #FFF59D 100%);
+  color: #F57F17;
+  border-left: 4px solid #FBC02D;
+}
+
+.severity-severe {
+  background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
+  color: #C62828;
+  border-left: 4px solid #FF4D4D;
+}
+
+/* Smooth Transitions */
+button, a, .card, input, select, textarea {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }

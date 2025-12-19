@@ -1,0 +1,38 @@
+/Users/vanshgehlot/Downloads/disease-prediction-app/python-backend/venv/lib/python3.9/site-packages/google/api_core/_python_version_support.py:252: FutureWarning: You are using a Python version (3.9.6) past its end of life. Google will update google.api_core with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade to the latest Python version, or at least Python 3.10, and then update google.api_core.
+  warnings.warn(message, FutureWarning)
+/Users/vanshgehlot/Downloads/disease-prediction-app/python-backend/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+An error occurred: module 'importlib.metadata' has no attribute 'packages_distributions'
+🔄 Loading ML models...
+✅ Loaded 10 diseases
+✅ Loaded 30 symptoms
+✅ Decision Tree trained on 10 samples
+✅ Random Forest trained with 100 trees
+📋 Available Gemini models: ['models/gemini-2.5-pro-preview-03-25', 'models/gemini-2.5-flash', 'models/gemini-2.5-pro-preview-05-06', 'models/gemini-2.5-pro-preview-06-05', 'models/gemini-2.5-pro']
+⚠️ Could not use model models/gemini-2.5-pro-preview-03-25: 429 You exceeded your current quota, please check your plan and billing details. For more informatio
+✅ Gemini AI configured successfully with model: models/gemini-2.5-flash
+✅ Loaded 30 symptoms
+✅ Models loaded successfully!
+
+============================================================
+🏥 Disease Prediction Backend Server
+============================================================
+📊 ML Models: Decision Tree, Random Forest, Logical Reasoning
+🤖 AI: Google Gemini
+🌐 Running on: http://localhost:5001
+============================================================
+
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://172.20.10.7:5001
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+/Users/vanshgehlot/Downloads/disease-prediction-app/python-backend/venv/lib/python3.9/site-packages/google/api_core/_python_version_support.py:252: FutureWarning: You are using a Python version (3.9.6) past its end of life. Google will update google.api_core with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade to the latest Python version, or at least Python 3.10, and then update google.api_core.
+  warnings.warn(message, FutureWarning)
+/Users/vanshgehlot/Downloads/disease-prediction-app/python-backend/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+ * Debugger is active!
+ * Debugger PIN: 160-313-628
